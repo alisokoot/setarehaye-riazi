@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سرزمین ستاره‌های ریاضی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--b1:#ffe0f0;--b2:#e8ddff;--b3:#d3efff;--card:rgba(255,255,255,.8);--tx:#4b2a70;--pk:#ff6fae;--pk2:#d64a89;--pu:#a47af5;--pu2:#7b52c9;--gold:#ffc94d;--ok:#5fd68a;--ok2:#2fa862;--bad:#ff8a9b;--bad2:#d65468;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#3b1c52;--b2:#2b2561;--b3:#1c3a5e;--card:rgba(58,40,96,.82);--tx:#fdeaff}}
+:root[data-theme="dark"]{--b1:#3b1c52;--b2:#2b2561;--b3:#1c3a5e;--card:rgba(58,40,96,.82);--tx:#fdeaff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--tx);background:linear-gradient(160deg,var(--b1),var(--b2) 55%,var(--b3)) fixed;overflow-x:hidden}
+#bg,#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bg{z-index:0}#fx{z-index:50}
+.rb{position:absolute;bottom:-40vmin;left:50%;width:120vmin;height:120vmin;margin-left:-60vmin;border-radius:50%;border:5vmin solid transparent;border-top-color:#ff9ec8;box-shadow:0 0 0 0 #fff,inset 0 4vmin 0 -1vmin #ffe08a,inset 0 8vmin 0 -3vmin #a8e6a1,inset 0 12vmin 0 -5vmin #9fd6ff;opacity:.35;transform:rotate(0)}
+.st{position:absolute;color:#ffd75e;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+.cl{position:absolute;width:140px;height:44px;background:#fff;border-radius:44px;opacity:.7;animation:drift linear infinite}
+.cl:before,.cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cl:before{width:60px;height:60px;top:-28px;left:22px}.cl:after{width:46px;height:46px;top:-20px;left:70px}
+:root[data-theme="dark"] .cl{opacity:.12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cl{opacity:.12}}
+@keyframes drift{from{right:-200px}to{right:110%}}
+.bf{position:absolute;font-size:28px;animation:fly 14s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-40vw,-12vh) rotate(10deg)}100%{transform:translate(0,0) rotate(-8deg)}}
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 14px 30px}
+.scr{display:none;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:in .5s}
+.scr.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+h1{font-weight:900;font-size:clamp(30px,8vw,52px);margin:4px 0;line-height:1.25;background:linear-gradient(90deg,var(--pk),var(--pu),#4db8ff,var(--pk));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;filter:drop-shadow(0 3px 0 rgba(255,255,255,.7))}
+@keyframes sh{to{background-position:300% 0}}
+h2{margin:6px 0;font-size:26px}
+.fairy{font-size:clamp(80px,22vw,130px);animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(164,122,245,.5))}
+.fairy.happy{animation:hp .7s}
+@keyframes fl{50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes hp{40%{transform:scale(1.35) rotate(-10deg)}}
+.bub{background:var(--card);border-radius:22px;padding:10px 18px;font-weight:700;font-size:18px;box-shadow:0 4px 14px rgba(164,122,245,.25);max-width:92%}
+.btn{font:inherit;font-weight:900;font-size:22px;color:#fff;border:0;border-radius:999px;padding:14px 34px;min-width:min(86%,300px);cursor:pointer;background:linear-gradient(180deg,#ff9ccb,var(--pk));box-shadow:0 7px 0 var(--pk2),0 12px 18px rgba(214,74,137,.3),inset 0 3px 6px rgba(255,255,255,.6);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--pk2),inset 0 3px 6px rgba(255,255,255,.6)}
+.btn.big{font-size:30px;padding:18px 40px}
+.btn.alt{background:linear-gradient(180deg,#c4a6ff,var(--pu));box-shadow:0 7px 0 var(--pu2),0 12px 18px rgba(123,82,201,.3),inset 0 3px 6px rgba(255,255,255,.6)}
+.btn.sm{font-size:17px;padding:8px 20px;min-width:0}
+.btn:focus-visible,.opt:focus-visible,.tb:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.card{background:var(--card);border-radius:26px;padding:14px 18px;width:100%;box-shadow:0 8px 24px rgba(164,122,245,.22);backdrop-filter:blur(6px)}
+.card p{margin:6px 0;font-weight:700;font-size:17px}
+.lv{display:flex;align-items:center;gap:14px;text-align:right;cursor:pointer;border:4px solid transparent;font:inherit;color:var(--tx);transition:transform .15s}
+.lv:hover{transform:scale(1.02)}
+.lv .ic{font-size:54px}.lv b{font-size:24px}.lv span{display:block;font-size:15px;opacity:.85}
+.lv.e{border-color:#ffb3d4}.lv.m{border-color:#c4a6ff}.lv.h{border-color:var(--gold)}
+.top{display:flex;gap:8px;width:100%;justify-content:space-between;flex-wrap:wrap}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:900;font-size:17px}
+.bar{width:100%;height:16px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pk),var(--pu));transition:width .4s}
+#tbar i{background:linear-gradient(90deg,#4dd0ff,var(--gold),var(--bad));transition:width .1s linear}
+.gm{display:flex;align-items:center;gap:10px;width:100%}
+.gm .fairy{font-size:64px;animation-duration:2.5s}
+#q{font-size:clamp(44px,13vw,76px);font-weight:900;display:flex;justify-content:center;align-items:center;gap:.28em;direction:ltr;padding:10px;color:var(--pu2);text-shadow:0 3px 0 #fff}.bk{display:inline-block;min-width:1.1em;border-bottom:.08em dashed var(--pk);color:var(--pk2)}
+:root[data-theme="dark"] #q{color:#ffd6f0;text-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #q{color:#ffd6f0;text-shadow:none}}
+.sl{animation:sl .45s}
+@keyframes sl{from{opacity:0;transform:translateX(-50px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.opt{font:inherit;font-weight:900;font-size:clamp(30px,9vw,46px);color:var(--tx);border:0;border-radius:28px;padding:16px 0;cursor:pointer;background:linear-gradient(180deg,#fff,#f6e8ff);box-shadow:0 7px 0 #cdb4f5,inset 0 3px 6px #fff;transition:transform .12s}
+:root[data-theme="dark"] .opt{background:linear-gradient(180deg,#5a3f94,#47307c);box-shadow:0 7px 0 #2e1f56;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opt{background:linear-gradient(180deg,#5a3f94,#47307c);box-shadow:0 7px 0 #2e1f56;color:#fff}}
+.opt:active{transform:translateY(5px)}
+.opt.good{background:linear-gradient(180deg,#a5f2c3,var(--ok))!important;color:#0d4a27!important;box-shadow:0 7px 0 var(--ok2)!important;animation:hp .6s}
+.opt.bad{background:linear-gradient(180deg,#ffc2cb,var(--bad))!important;color:#6a1224!important;box-shadow:0 7px 0 var(--bad2)!important;animation:shk .4s}
+@keyframes shk{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+.vis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.gr{background:rgba(255,255,255,.7);border-radius:14px;padding:3px 8px;font-size:15px;line-height:1.3;max-width:100%}
+:root[data-theme="dark"] .gr{background:rgba(255,255,255,.15)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gr{background:rgba(255,255,255,.15)}}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
+.tb{font:inherit;font-weight:900;font-size:28px;border:3px solid #fff;border-radius:22px;padding:14px 0;cursor:pointer;color:#4b2a70;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.tb.on{outline:4px solid var(--gold)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.row{font:inherit;font-weight:900;font-size:22px;direction:ltr;border:0;border-radius:16px;padding:8px;cursor:pointer;color:#4b2a70}
+.stars{font-size:54px;letter-spacing:6px}
+.stars .z{animation:hp .8s both}
+.badge{background:linear-gradient(90deg,var(--gold),#ffe9a3);color:#5b3b00;font-weight:900;border-radius:999px;padding:8px 18px;font-size:19px}
+.p{position:fixed;font-size:26px;animation:pop .95s ease-out forwards}
+@keyframes pop{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.3) rotate(240deg);opacity:0}}
+.fall{position:fixed;top:-8vh;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+#modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(60,20,90,.5);padding:16px}
+#modal.on{display:flex}
+#modal .card{max-width:420px;text-align:center;display:flex;flex-direction:column;gap:14px;background:var(--b2)}
+label{font-weight:700;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+input[type=checkbox]{width:28px;height:28px;accent-color:var(--pk)}
+input[type=range]{width:55%;accent-color:var(--pk)}
+#fb{width:100%;min-height:0}
+#fb .card{border:3px solid var(--bad)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="fx"></div>
+<main id="app">
+<section id="home" class="scr on">
+ <h1>✨ سرزمین ستاره‌های ریاضی ✨</h1>
+ <div class="fairy" id="fh">🧚‍♀️</div>
+ <div class="bub" id="hb">سلام دوست خوب من! بیا با هم ضرب یاد بگیریم!</div>
+ <button class="btn big" id="bStart">🌈 شروع بازی</button>
+ <button class="btn alt" id="bLearn">📖 یادگیری ضرب</button>
+ <button class="btn sm" id="bSet">🎵 تنظیمات صدا</button>
+ <div class="card" id="rec"></div>
+</section>
+<section id="md" class="scr">
+ <h2>🎀 چه بازی‌ای بکنیم؟</h2>
+ <button class="card lv e" data-m="mul"><span class="ic">✖️</span><div><b>بازی ضرب</b><span>جدول ضرب را تمرین کن</span></div></button>
+ <button class="card lv m" data-m="add"><span class="ic">➕</span><div><b>بازی جمع</b><span>جمع عددها را تمرین کن</span></div></button>
+ <button class="card lv h" data-m="mix"><span class="ic">🌈</span><div><b>جمع و ضرب</b><span>جمع و ضرب با هم</span></div></button>
+ <button class="btn sm alt" data-go="home">🏠 بازگشت</button>
+</section>
+<section id="lv" class="scr">
+ <h2 id="lvt"></h2>
+ <div id="lvl" style="width:100%;display:flex;flex-direction:column;gap:12px"></div>
+ <button class="btn sm alt" data-go="md">↩️ بازگشت</button>
+</section>
+<section id="learn" class="scr">
+ <h2>📖 یادگیری ضرب</h2>
+ <div class="bub">یک جدول را انتخاب کن، بعد روی هر ردیف بزن تا گل‌ها را ببینی!</div>
+ <div class="tg" id="tg"></div>
+ <div class="card" id="ld" style="display:none"></div>
+ <button class="btn sm alt" data-go="home">🏠 بازگشت</button>
+</section>
+<section id="game" class="scr">
+ <div class="top"><span class="chip">⭐ <span id="sc">۰</span></span><span class="chip">✅ <span id="okc">۰</span></span><span class="chip">❌ <span id="badc">۰</span></span><span class="chip" id="stkc">🔥 <span id="stk">۰</span></span><button class="btn sm alt" id="bM" aria-label="موسیقی">🎵</button></div>
+ <div class="bar" id="pbar"><i></i></div>
+ <div class="bar" id="tbar"><i></i></div>
+ <div class="gm"><div class="fairy" id="fg">🧚‍♀️</div><div class="bub" id="gb">بریم!</div></div>
+ <div id="q"></div>
+ <div class="opts" id="opts"></div>
+ <button class="btn sm" id="bHint">💡 راهنما</button>
+ <div id="fb"></div>
+ <button class="btn sm alt" id="bQuit">🏠 خروج</button>
+</section>
+<section id="res" class="scr"></section>
+</main>
+<div id="modal"><div class="card">
+ <h2>🎵 تنظیمات صدا</h2>
+ <label>موسیقی پس‌زمینه <input type="checkbox" id="cM" checked></label>
+ <label>جلوه‌های صوتی <input type="checkbox" id="cS" checked></label>
+ <label>بلندی صدا <input type="range" id="rV" min="0" max="100" value="60"></label>
+ <button class="btn sm" id="bX">باشه 💖</button>
+</div></div>
+<script>
+const $=s=>document.querySelector(s),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const LV={easy:{n:10,t:0,p:10,name:'آسان',ic:'🌷'},medium:{n:15,t:20,p:20,name:'متوسط',ic:'🦋'},hard:{n:20,t:12,p:30,name:'سخت',ic:'👑',blank:1}};
+const MODES={mul:{name:'ضرب',ic:'✖️',d:{easy:'ضرب ۱ تا ۵',medium:'ضرب ۲ تا ۹',hard:'ضرب ۱ تا ۱۰ و جای خالی'},b:{easy:'👸 شاهزاده ضرب',medium:'🌟 ستاره ریاضی',hard:'👑 ملکه جدول ضرب'}},add:{name:'جمع',ic:'➕',d:{easy:'جمع تا ۲۰',medium:'جمع تا ۱۰۰',hard:'جمع دورقمی و جای خالی'},b:{easy:'🍭 پری جمع',medium:'💎 ستاره جمع',hard:'🏰 ملکه جمع'}},mix:{name:'جمع و ضرب',ic:'🌈',d:{easy:'جمع و ضرب ساده',medium:'جمع و ضرب متوسط',hard:'جمع و ضرب و جای خالی'},b:{easy:'🎈 کوچولوی ترکیبی',medium:'🎀 ستاره ترکیبی',hard:'🦄 ملکه ترکیبی'}}};
+const RNG={easy:[1,10],medium:[5,50],hard:[20,99]},MR={easy:[1,5],medium:[2,9],hard:[1,10]};
+let D={best:{}};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem('mml')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mml',JSON.stringify(D))}catch(e){}};
+/* background */
+(function(){let h='<div class="rb"></div>';for(let i=0;i<26;i++)h+=`<span class="st" style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+Math.random()*16}px;animation-delay:${Math.random()*3}s">✦</span>`;for(let i=0;i<4;i++)h+=`<div class="cl" style="top:${5+i*20}%;animation-duration:${60+i*25}s;animation-delay:-${i*20}s"></div>`;['🦋','🦋','🌸'].forEach((b,i)=>h+=`<span class="bf" style="top:${30+i*22}%;right:${10+i*28}%;animation-delay:-${i*4}s">${b}</span>`);$('#bg').innerHTML=h})();
+/* audio */
+let AC,mg,vol=.6,mOn=true,sOn=true,mt=null,stp=0;
+function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.connect(AC.destination)}if(AC.state=='suspended')AC.resume();mg.gain.value=vol}catch(e){}}
+function tone(f,t,d,ty='sine',g=.2){if(!AC)return;const o=AC.createOscillator(),e=AC.createGain();o.type=ty;o.frequency.value=f;t+=AC.currentTime;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(g,t+.02);e.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(e);e.connect(mg);o.start(t);o.stop(t+d+.05)}
+const sfx={ok(){if(!sOn)return;ac();[784,988,1175,1568].forEach((f,i)=>tone(f,i*.08,.3,'sine',.22))},bad(){if(!sOn)return;ac();tone(330,0,.25,'triangle',.2);tone(262,.18,.35,'triangle',.2)},win(){if(!sOn)return;ac();[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.13,.35,'triangle',.25));for(let i=0;i<10;i++)tone(1800+Math.random()*1500,.2+i*.12,.15,'sine',.06)}};
+const MEL=[523,659,784,659,880,784,659,523,587,698,880,698,784,659,587,0],BAS=[131,175,196,131];
+function musicStart(){if(mt||!mOn)return;ac();mt=setInterval(()=>{if(!AC)return;const n=MEL[stp%16];if(n)tone(n,0,.5,'triangle',.07);if(stp%4==0)tone(BAS[(stp/4|0)%4],0,1.1,'sine',.09);if(stp%2==0)tone(n*2||1046,.05,.2,'sine',.025);stp++},300)}
+function musicStop(){clearInterval(mt);mt=null}
+function syncM(){$('#cM').checked=mOn;$('#bM').textContent=mOn?'🎵':'🔇'}
+function setMusic(v){mOn=v;v?musicStart():musicStop();syncM()}
+/* ui */
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0);if(id=='home')rec()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+function rec(){let h='<h2>🏆 بهترین رکوردها</h2>',b='';for(const k of['easy','medium','hard'])if(D.best[k]){D.best['mul_'+k]=D.best[k];delete D.best[k]}for(const m in MODES){h+=`<p>${MODES[m].ic} <b>${MODES[m].name}</b></p>`;for(const k in LV){const r=D.best[m+'_'+k];h+=`<p style="font-size:15px;margin:2px">${LV[k].ic} ${LV[k].name}: ${r?fa(r.s)+' امتیاز '+'⭐'.repeat(r.st):'هنوز بازی نشده'}</p>`;if(r&&r.st==3)b+=`<span class="badge">${MODES[m].b[k]}</span> `}}$('#rec').innerHTML=h+(b?'<h2>🎖️ نشان‌های من</h2>'+b:'<p>با گرفتن ۳ ستاره نشان افتخار بگیر!</p>')}
+const vis=(a,b)=>'<div class="vis">'+Array.from({length:a},(_,i)=>'<span class="gr">'+['🌸','⭐','🌷','💖'][i%4].repeat(b)+'</span>').join('')+'</div>';
+function burst(em,n,x,y){const f=$('#fx');for(let i=0;i<n;i++){const s=document.createElement('span');s.className='p';s.textContent=pick(em);s.style.left=x+'px';s.style.top=y+'px';const a=Math.random()*6.28,r=60+Math.random()*140;s.style.setProperty('--x',Math.cos(a)*r+'px');s.style.setProperty('--y',Math.sin(a)*r+'px');f.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function party(){const f=$('#fx'),E=['🎉','⭐','💖','🌸','✨','🎊','🦋'];for(let i=0;i<60;i++){const s=document.createElement('span');s.className='fall';s.textContent=pick(E);s.style.left=Math.random()*100+'%';s.style.fontSize=18+Math.random()*20+'px';s.style.animationDuration=2.5+Math.random()*2.5+'s';s.style.animationDelay=Math.random()*1.5+'s';f.appendChild(s);setTimeout(()=>s.remove(),6500)}for(let k=0;k<5;k++)setTimeout(()=>burst(['🎆','✨','🌟','💫','🎇'],14,innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4)),k*450)}
+/* learn */
+function learn(){let h='';for(let i=1;i<=10;i++)h+=`<button class="tb" data-n="${i}" style="background:hsl(${i*34},85%,78%)">${fa(i)}</button>`;$('#tg').innerHTML=h}
+$('#tg').onclick=e=>{const b=e.target.closest('.tb');if(!b)return;const n=+b.dataset.n;document.querySelectorAll('.tb').forEach(t=>t.classList.toggle('on',t===b));let h=`<h2>جدول ضرب ${fa(n)}</h2><div class="rows">`;for(let k=1;k<=10;k++)h+=`<button class="row" data-a="${n}" data-b="${k}" style="background:hsl(${n*34},85%,${k%2?84:78}%)">${fa(n)} × ${fa(k)} = ${fa(n*k)}</button>`;h+=`</div><div id="lv2"><p>روی یک ردیف بزن 🌸</p></div><button class="btn sm" data-p="${n}">🎮 تمرین جدول ${fa(n)}</button>`;const d=$('#ld');d.style.display='block';d.innerHTML=h;d.scrollIntoView({behavior:'smooth',block:'nearest'});sfx.ok()};
+$('#ld').onclick=e=>{const r=e.target.closest('.row'),p=e.target.closest('[data-p]');if(r){const a=+r.dataset.a,b=+r.dataset.b;$('#lv2').innerHTML=`<p>${fa(a)} × ${fa(b)} یعنی ${fa(a)} گروه ${fa(b)}تایی:</p>${vis(a,b)}<p>${Array(a).fill(fa(b)).join(' + ')} = ${fa(a*b)}</p>`}if(p)start('easy',+p.dataset.p,'mul')};
+/* game */
+let G;
+function mkQs(c,tb,m,k){if(tb){let P=[];for(let b=1;b<=10;b++)P.push({op:'×',a:tb,b,bl:false});return sh(P)}
+const nA=m=='mul'?0:m=='add'?c.n:Math.ceil(c.n/2),nM=c.n-nA,out=[],seen=new Set(),bl=()=>!!c.blank&&Math.random()<.4;
+if(nA){const[lo,hi]=RNG[k];let t=0;while(out.length<nA&&t++<999){const a=lo+Math.random()*(hi-lo+1)|0,b=lo+Math.random()*(hi-lo+1)|0,id=a+'_'+b;if(seen.has(id))continue;seen.add(id);out.push({op:'+',a,b,bl:bl()})}}
+if(nM){const[lo,hi]=MR[k];let P=[];for(let a=lo;a<=hi;a++)for(let b=lo;b<=hi;b++)P.push([a,b]);sh(P).slice(0,nM).forEach(([a,b])=>out.push({op:'×',a,b,bl:bl()}))}
+return sh(out)}
+const bk='<span class="bk">؟</span>',qHtml=q=>[`<span>${fa(q.a)}</span>`,`<span>${q.op}</span>`,q.bl?bk:`<span>${fa(q.b)}</span>`,'<span>=</span>',q.bl?`<span>${fa(q.r)}</span>`:bk].join('');
+const addEx=q=>{const{a,b,r}=q;let h=`<p>${fa(a)} + ${fa(b)} = ${fa(r)}</p>`;if(r<=20)h+=`<div class="vis"><span class="gr">${'🌸'.repeat(a)}</span><span class="gr">${'⭐'.repeat(b)}</span></div>`;else{const ta=a-a%10,tt=b-b%10;h+=`<p>دهگان‌ها: ${fa(ta)} + ${fa(tt)} = ${fa(ta+tt)}</p><p>یکان‌ها: ${fa(a%10)} + ${fa(b%10)} = ${fa(a%10+b%10)}</p><p>${fa(ta+tt)} + ${fa(a%10+b%10)} = ${fa(r)}</p>`}if(q.bl)h+=`<p>جای خالی: ${fa(r)} − ${fa(a)} = ${fa(b)}</p>`;return h};
+const expl=q=>q.op=='×'?`<p>${fa(q.a)} × ${fa(q.b)} یعنی ${fa(q.a)} گروه ${fa(q.b)}تایی:</p>${vis(q.a,q.b)}<p>${Array(q.a).fill(fa(q.b)).join(' + ')} = ${fa(q.r)}</p>`:addEx(q);
+const hintH=q=>q.op=='×'?`<p>${fa(q.a)} گروه ${fa(q.b)}تایی:</p>${vis(q.a,q.b)}<p>همه را بشمار 😉</p>`:`<div class="vis"><span class="gr">${'🌸'.repeat(q.a)}</span><span class="gr">${'⭐'.repeat(q.b)}</span></div><p>همه را بشمار 😉</p>`;
+function start(k,tb,m){m=m||curM;ac();musicStart();syncM();const c=tb?{...LV.easy,n:10}:LV[k];G={k,m,c,tb,qs:mkQs(c,tb,m,k),i:0,sc:0,ok:0,bad:0,stk:0,mx:0,lock:1,tl:0};$('#stkc').style.display=k=='hard'?'':'none';$('#bHint').style.display=k=='easy'?'':'none';$('#tbar').style.display=c.t?'':'none';show('game');next()}
+function say(m,hp){$('#gb').textContent=m;if(hp){const f=$('#fg');f.classList.remove('happy');void f.offsetWidth;f.classList.add('happy')}}
+function stats(){$('#sc').textContent=fa(G.sc);$('#okc').textContent=fa(G.ok);$('#badc').textContent=fa(G.bad);$('#stk').textContent=fa(G.stk);$('#pbar i').style.width=(G.i/G.qs.length*100)+'%'}
+function next(){clearInterval(G.tm);if(G.i>=G.qs.length)return finish();const q=G.qs[G.i];q.r=q.op=='+'?q.a+q.b:q.a*q.b;q.ans=q.bl?q.b:q.r;let pool=q.bl?(q.op=='×'?[1,2,3,4,5,6,7,8,9,10]:[q.b+1,q.b-1,q.b+2,q.b-2,q.b+10,q.b-10,q.b+3,q.b-3]):(q.op=='+'?[q.ans+1,q.ans-1,q.ans+2,q.ans-2,q.ans+10,q.ans-10,q.ans+3,q.ans-3]:[q.a*(q.b+1),q.a*(q.b-1),(q.a+1)*q.b,(q.a-1)*q.b,q.ans+1,q.ans-1,q.ans+2,q.ans-2,q.ans+10]);pool=[...new Set(pool)].filter(v=>v>0&&v!=q.ans);const o=sh([q.ans,...sh(pool).slice(0,3)]);G.lock=0;$('#fb').innerHTML='';const qe=$('#q');qe.innerHTML=qHtml(q);qe.classList.remove('sl');void qe.offsetWidth;qe.classList.add('sl');$('#opts').innerHTML=o.map(v=>`<button class="opt" data-v="${v}">${fa(v)}</button>`).join('');say(pick(['تو می‌تونی! 💪','فکر کن و انتخاب کن 🌈','عالیه، ادامه بده ✨']));stats();if(G.c.t){G.tl=G.c.t;tick();G.tm=setInterval(()=>{G.tl-=.1;tick();if(G.tl<=0){clearInterval(G.tm);answer(null,null)}},100)}}
+function tick(){$('#tbar i').style.width=Math.max(0,G.tl/G.c.t*100)+'%'}
+$('#opts').onclick=e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.v,b)};
+function answer(v,btn){if(G.lock)return;G.lock=1;clearInterval(G.tm);const q=G.qs[G.i],good=v===q.ans;G.i++;
+if(good){G.ok++;G.stk++;G.mx=Math.max(G.mx,G.stk);let p=G.c.p;if(G.k=='hard'&&!G.tb&&G.stk>1)p+=Math.min(G.stk-1,5)*5;if(G.tb)p=0;G.sc+=p;btn.classList.add('good');sfx.ok();const r=btn.getBoundingClientRect();burst(['⭐','💖','✨','🌸'],14,r.left+r.width/2,r.top+r.height/2);say(pick(['آفرین! 🌟','دمت گرم! 💖','عالی بود! ✨','ستاره‌ای تو! ⭐'])+(p?` +${fa(p)}`:''),1);stats();setTimeout(next,1100)}
+else{G.bad++;G.stk=0;if(btn)btn.classList.add('bad');document.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.v==q.ans)o.classList.add('good')});sfx.bad();say(v===null?'وقت تموم شد! اشکال نداره 🌷':'نگران نباش، با هم یاد می‌گیریم 🤗');stats();
+$('#fb').innerHTML=`<div class="card"><p>پاسخ درست: ${fa(q.ans)}</p>${expl(q)}<button class="btn sm" id="bN">ادامه 👉</button></div>`;$('#bN').onclick=next;$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}}
+$('#bHint').onclick=()=>{if(G.lock)return;const q=G.qs[G.i];$('#fb').innerHTML=`<div class="card" style="border-color:var(--gold)">${hintH(q)}</div>`};
+$('#bQuit').onclick=()=>{clearInterval(G.tm);show('home')};
+function finish(){stats();const n=G.qs.length,r=G.ok/n,st=r>=.9?3:r>=.7?2:1;let rc=false,bd='';if(!G.tb){const bk2=G.m+'_'+G.k,b=D.best[bk2];if(!b||G.sc>b.s||(G.sc==b.s&&st>b.st)){rc=!b||G.sc>b.s;D.best[bk2]={s:Math.max(G.sc,b?b.s:0),st:Math.max(st,b?b.st:0)};save()}else if(st>b.st){b.st=st;save()}if(st==3)bd=MODES[G.m].b[G.k]}
+const msg=['خیلی خوب تلاش کردی! دفعه بعد بهتر هم می‌شه 🌷','آفرین! تقریباً استاد شدی 🦋','تو یه ستاره‌ی واقعی ریاضی هستی! 👑'][st-1];
+$('#res').innerHTML=`<h1>🎉 مرحله تموم شد!</h1><div class="fairy happy">🧚‍♀️</div><div class="stars">${[1,2,3].map(i=>`<span class="z" style="animation-delay:${i*.25}s;${i>st?'filter:grayscale(1);opacity:.35':''}">⭐</span>`).join('')}</div><div class="bub">${msg}</div><div class="card"><p>⭐ امتیاز: ${fa(G.sc)}</p><p>✅ درست: ${fa(G.ok)} &nbsp; ❌ اشتباه: ${fa(G.bad)}</p><p>🔥 بیشترین پاسخ درست پشت‌سرهم: ${fa(G.mx)}</p>${rc?'<p>🏅 رکورد جدید!</p>':''}${bd?`<span class="badge">نشان جدید: ${bd}</span>`:''}${G.tb?'<p>این یک تمرین بود و رکوردی ذخیره نشد.</p>':''}</div><button class="btn" id="bAg">🔁 بازی مجدد</button><button class="btn alt" data-go="home">🏠 صفحه اصلی</button>`;show('res');$('#bAg').onclick=()=>start(G.k,G.tb,G.m);sfx.win();party()}
+/* wiring */
+$('#bStart').onclick=()=>{ac();musicStart();sfx.ok();show('md')};
+$('#bLearn').onclick=()=>{ac();musicStart();learn();$('#ld').style.display='none';show('learn')};
+let curM='mul';
+function renderLv(){const M=MODES[curM];$('#lvt').textContent=`🎀 سطح ${M.name} را انتخاب کن`;$('#lvl').innerHTML=Object.keys(LV).map((k,i)=>{const c=LV[k];return `<button class="card lv ${'emh'[i]}" data-k="${k}"><span class="ic">${c.ic}</span><div><b>${c.name}</b><span>${M.d[k]} · ${fa(c.n)} سؤال · ${c.t?fa(c.t)+' ثانیه':'بدون زمان'} · ${fa(c.p)} امتیاز</span></div></button>`}).join('')}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]'),l=e.target.closest('#lvl [data-k]');if(m){curM=m.dataset.m;renderLv();sfx.ok();show('lv')}if(l)start(l.dataset.k,0,curM)});
+const openSet=()=>{ac();$('#modal').classList.add('on')};
+$('#bSet').onclick=openSet;$('#bX').onclick=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id=='modal')$('#modal').classList.remove('on')};
+$('#cM').onchange=e=>{ac();setMusic(e.target.checked)};
+$('#cS').onchange=e=>{sOn=e.target.checked;sfx.ok()};
+$('#rV').oninput=e=>{vol=e.target.value/100;if(mg)mg.gain.value=vol};
+$('#bM').onclick=()=>{ac();setMusic(!mOn)};
+rec();
+</script>
+</body>
+</html>
